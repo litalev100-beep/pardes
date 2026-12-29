@@ -1,0 +1,111 @@
+@font-face {
+  font-family: 'Lital Block';
+  src: url('./assets/fonts/LitalBlock_with_icons.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  /* Lilith master theme palette */
+  --bg: #1d1417;
+  --bg-deep: #150e11;
+  --bg-elevated: #261a1e;
+  --bg-card: #1f1518;
+  --gold: #b49c1e;
+  --gold-bright: #cdb329;
+  --gold-deep: #857211;
+  --gold-soft: rgba(180, 156, 30, 0.28);
+  --gold-faint: rgba(180, 156, 30, 0.12);
+  --gold-glow: rgba(180, 156, 30, 0.18);
+  --cream: #faf9db;
+  --bright-bg: #fbf6d0;
+  --bright-ink: #1d1417;
+  --bright-ink-muted: rgba(29, 20, 23, 0.76);
+  --cream-muted: rgba(250, 249, 219, 0.72);
+  --ink-muted: rgba(180, 156, 30, 0.72);
+
+  /* Active mode surface tokens (default: dark mode) */
+  --mode-bg: var(--bg);
+  --mode-ink: var(--gold);
+  --mode-heading: var(--gold);
+  --mode-body: var(--cream-muted);
+  --mode-eyebrow: var(--cream-muted);
+  --mode-border: rgba(180, 156, 30, 0.28);
+  --mode-header-bg: rgba(29, 20, 23, 0.86);
+  --mode-header-border: rgba(180, 156, 30, 0.22);
+  --mode-nav: var(--gold);
+  --mode-nav-hover: var(--cream);
+
+  --font-display: 'Lital Block', sans-serif;
+  --ease-ritual: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ink: cubic-bezier(0.4, 0, 0.2, 1);
+  --theme-fade: 0.95s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Bright mode palette (#fbf6d0) */
+:root[data-theme='bright'] {
+  --mode-bg: var(--bright-bg);
+  --mode-ink: var(--bright-ink);
+  --mode-heading: #1d1417;
+  --mode-body: var(--bright-ink-muted);
+  --mode-eyebrow: var(--gold-deep);
+  --mode-border: rgba(29, 20, 23, 0.22);
+  --mode-header-bg: rgba(251, 246, 208, 0.9);
+  --mode-header-border: rgba(29, 20, 23, 0.14);
+  --mode-nav: var(--bright-ink);
+  --mode-nav-hover: var(--gold-deep);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--mode-bg);
+  color: var(--mode-ink);
+  font-family: var(--font-display);
+  direction: rtl;
+  transition:
+    background-color var(--theme-fade),
+    color var(--theme-fade);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--mode-bg);
+  color: var(--mode-ink);
+  font-family: var(--font-display);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color var(--theme-fade),
+    color var(--theme-fade);
+}
+
+button,
+input,
+textarea {
+  font-family: var(--font-display);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--bg);
+}
